@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import SocialFollowWidget, { FAMILY_AUTH_API_BASE_URL } from '../components/SocialFollowWidget';
 import { ArrowLeft, Github, LogOut, ShieldCheck } from 'lucide-react';
+import { sitePath } from '../sitePath';
 
 type ProtectedUser = {
   id: string;
@@ -16,7 +16,10 @@ type ProtectedUser = {
 
 type PageState = 'loading' | 'signed-out' | 'signed-in' | 'error';
 
-const API_BASE_URL = FAMILY_AUTH_API_BASE_URL;
+const API_BASE_URL = (
+  import.meta.env.VITE_FAMILY_AUTH_API_URL?.trim()
+  || 'https://simoouahbi-family-auth.simoouahbi-412.workers.dev'
+).replace(/\/+$/, '');
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -117,7 +120,7 @@ export default function ProtectedUsersPage() {
 
   return (
     <main className="protected-users-page">
-      <a className="protected-users-back" href="/">
+      <a className="protected-users-back" href={sitePath('/')}>
         <ArrowLeft size={16} /> Back to ECO
       </a>
       <section className={`protected-users-card${pageState === 'signed-in' ? ' protected-users-card--network' : ''}`} aria-labelledby="protected-users-title">
@@ -159,13 +162,6 @@ export default function ProtectedUsersPage() {
               <LogOut size={16} /> {isSigningOut ? 'Signing out…' : 'Sign out'}
             </button>
           </div>
-        )}
-        {pageState === 'signed-in' && user && (
-          <section className="protected-user-follow-section" aria-label="Site follow network">
-            <h2>Website follow network</h2>
-            <p>Follow requests connect registered websites and subdomains. GitHub sign-in verifies your identity; requests go to the owner of the site you are visiting. The inbox refreshes while this page is open; it does not send browser push notifications.</p>
-            <SocialFollowWidget />
-          </section>
         )}
       </section>
     </main>

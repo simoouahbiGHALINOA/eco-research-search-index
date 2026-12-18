@@ -4,9 +4,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+const githubRepositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1];
+const base = githubRepositoryName ? `/${githubRepositoryName}/` : '/';
 
 export default defineConfig({
-  base: '/',
+  base,
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 700,
@@ -22,7 +24,6 @@ export default defineConfig({
         home: resolve(projectRoot, 'index.html'),
         about: resolve(projectRoot, 'about.html'),
         timeline: resolve(projectRoot, 'timeline.html'),
-        music: resolve(projectRoot, 'music.html'),
         redditAutomation: resolve(projectRoot, 'reddit-automation.html'),
         protectedUsers: resolve(projectRoot, 'protectedUSERS_root_path_secure/index.html'),
       },
